@@ -346,6 +346,28 @@ h2 {
   border-top: 1px solid var(--border);
 }
 
+.facts-apps { grid-column: 1 / -1; }
+
+.facts-lead {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.app-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-links a {
+  overflow-wrap: anywhere;
+}
+
 dt {
   margin: 0 0 6px;
   color: var(--text-muted);
