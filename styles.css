@@ -177,6 +177,8 @@ h2 {
 
 .cards-equal { grid-auto-rows: 1fr; }
 
+.cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 .card-featured,
 .card-wide { grid-column: 1 / -1; }
 
@@ -418,6 +420,7 @@ footer nav {
 
 @media (max-width: 720px) {
   .cards,
+  .cards-three,
   .facts { grid-template-columns: minmax(0, 1fr); }
 
   .cards-equal { grid-auto-rows: auto; }
