@@ -159,6 +159,8 @@ h2 {
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   background: var(--surface);
@@ -166,7 +168,34 @@ h2 {
   border-radius: var(--radius-card);
 }
 
-.card-body { padding: 20px; }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.cards-equal { grid-auto-rows: 1fr; }
+
+.card-featured,
+.card-wide { grid-column: 1 / -1; }
+
+.card-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: stretch;
+}
+
+.card-featured .card-body { justify-content: center; }
+
+.card-wide .card-body {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.card-wide-copy { min-width: 0; }
 
 .card h3 {
   font-size: 1.0625rem;
@@ -204,21 +233,21 @@ h2 {
   display: block;
 }
 
-.stage-unhinged {
-  display: flex;
+.card-featured .stage-guf {
+  aspect-ratio: auto;
+  min-height: 280px;
   align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background: #f8f7f4;
+  padding: 24px 20px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
 }
 
-.stage-unhinged img {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  object-fit: contain;
-  display: block;
+.card-featured .stage-guf img {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .actions {
@@ -226,6 +255,22 @@ h2 {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
+}
+
+.card .actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.card-featured .actions {
+  margin-top: 16px;
+  padding-top: 0;
+}
+
+.card-wide .actions {
+  margin-top: 0;
+  padding-top: 0;
+  flex-shrink: 0;
 }
 
 .action {
@@ -315,6 +360,8 @@ dd {
 
 dd .actions { margin-top: 12px; }
 
+.rows .actions { margin-top: 16px; }
+
 footer {
   margin-top: 48px;
   padding-top: 24px;
@@ -372,6 +419,25 @@ footer nav {
 @media (max-width: 720px) {
   .cards,
   .facts { grid-template-columns: minmax(0, 1fr); }
+
+  .cards-equal { grid-auto-rows: auto; }
+
+  .card-featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-featured .stage-guf {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-wide .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-wide .actions { width: 100%; }
 }
 
 @media (max-width: 640px) {
