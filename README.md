@@ -4,7 +4,7 @@ Matt Snow's public portfolio: https://tradersnow222.github.io/
 
 The homepage is a 3-section layout for hiring managers and reviewers.
 
-1. **Start here:** Enterprise Vendor Management, Grok Bot Second Brain, and a full-width Grok Usage Widget spotlight.
+1. **Start here:** SA Discovery Bot, Enterprise Vendor Management, a full-width Grok Usage Widget spotlight, and Grok Bot Second Brain.
 2. **Enterprise partner integrations:** Coinbase, Circle (Arc), and Ondo, each with the official partner blog and the 1inch launch post.
 3. **At a glance:** target roles, background, and a shipped-solo line with App Store links for Amped: Lifespan Tracker, SheGlo: Self Love App Blocker, and Size Matters: Fish Enlarger.
 
